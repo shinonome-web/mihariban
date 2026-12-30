@@ -1,4 +1,7 @@
 {
   "name": "DEEBOT T50S OMNI",
-  "type": "todo"
+  "type": "price",
+  "url": "https://www.ecovacs.com/jp/shop/deebot-robotic-vacuum-cleaner/bundle-t50s-omni-black-1",
+  "every": 1440,
+  "target": 40000
 }
