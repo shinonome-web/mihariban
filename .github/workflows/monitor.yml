@@ -1,0 +1,78 @@
+name: 監視
+
+on:
+  schedule:
+    # 15分ごとに起動し、サーチ時刻が来たものだけを見に行く。間隔は商品ごとに画面で設定
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "監視のID(空欄なら全部)"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths: ["watches/**", "docs/**", "scripts/**", ".github/workflows/monitor.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      deploy: ${{ steps.search.outputs.changed == 'true' || github.event_name != 'schedule' }}
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: サーチ
+        id: search
+        env:
+          TARGET: ${{ github.event_name == 'workflow_dispatch' && (inputs.id || 'all') || 'due' }}
+          GITHUB_TOKEN: ${{ github.token }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python scripts/check.py
+      - name: 結果を保存
+        if: steps.search.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/status.json
+          git diff --cached --quiet || git commit -m "監視結果を更新"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.search.outputs.changed == 'true' || github.event_name != 'schedule'
+        with:
+          path: docs
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
