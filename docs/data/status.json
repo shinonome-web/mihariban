@@ -1,7 +1,7 @@
 {
  "repo": "shinonome-web/mihariban",
  "branch": "main",
- "updatedAt": "2026-12-30T08:24:46+00:00",
+ "updatedAt": "2026-12-30T08:28:58+00:00",
  "watches": [
   {
    "name": "通知テスト(届いたら削除してOK)",
@@ -18,6 +18,14 @@
     "met": true,
     "notified": true,
     "notifiedAt": "2026-12-30T08:24:10+00:00"
+   }
+  },
+  {
+   "name": "DEEBOT T50S OMNI",
+   "type": "todo",
+   "id": "todo-1798619324194",
+   "state": {
+    "key": "[\"todo\", null, false]"
    }
   }
  ]
