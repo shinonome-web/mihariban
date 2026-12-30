@@ -1,1 +1,24 @@
-{"repo":"","branch":"main","updatedAt":null,"watches":[]}
+{
+ "repo": "shinonome-web/mihariban",
+ "branch": "main",
+ "updatedAt": "2026-12-30T08:24:10+00:00",
+ "watches": [
+  {
+   "name": "通知テスト(届いたら削除してOK)",
+   "type": "keyword",
+   "url": "https://example.com/",
+   "keyword": "Example Domain",
+   "when": "appears",
+   "id": "test-notification",
+   "state": {
+    "key": "[\"keyword\", \"https://example.com/\", null, \"Example Domain\", \"appears\", null]",
+    "checkedAt": "2026-12-30T08:24:10+00:00",
+    "found": true,
+    "okAt": "2026-12-30T08:24:10+00:00",
+    "met": true,
+    "notified": true,
+    "notifiedAt": "2026-12-30T08:24:10+00:00"
+   }
+  }
+ ]
+}
