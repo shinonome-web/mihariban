@@ -1,0 +1,7 @@
+{
+  "name": "通知テスト(届いたら削除してOK)",
+  "type": "keyword",
+  "url": "https://example.com/",
+  "keyword": "Example Domain",
+  "when": "appears"
+}

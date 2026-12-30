@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>みはりばん</title>
+<style>
+:root{--bg:#eef0f3;--panel:#fcfcfd;--ink:#1a212c;--sub:#586272;--line:#cfd5dd;--main:#2c4c7c;--on:#fff;--ok:#0f7a3d;--okbg:#e6f4ea;--ng:#c0291f;--warn:#7a5200;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#11151b;--panel:#1a2028;--ink:#e7ebf0;--sub:#a3adba;--line:#343d49;--main:#a3c1ef;--on:#101b2c;--ok:#6fd694;--okbg:#17301f;--ng:#ff8f85;--warn:#e8bd67;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic UI",Meiryo,sans-serif}
+main{max-width:860px;margin:auto;padding:32px 20px 72px}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+h1{font-size:30px;line-height:1.2;margin:0;letter-spacing:.04em}
+h2{font-size:20px;margin:0 0 16px}
+p{margin:0}.sub{color:var(--sub);font-size:14px}.late{color:var(--warn)}
+a{color:var(--main);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.btn{display:inline-block;font:inherit;font-weight:700;border:1px solid var(--main);border-radius:6px;padding:9px 18px;background:var(--main);color:var(--on);cursor:pointer;text-decoration:none}
+.btn.quiet{background:transparent;color:var(--main)}
+ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+li{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:18px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+li.met{background:var(--okbg)}
+h2.sec{font-size:16px;margin:28px 0 8px;display:flex;gap:10px;align-items:baseline}h2.sec span{font-weight:400;font-size:14px;color:var(--sub)}
+.done-list .name{text-decoration:line-through;color:var(--sub)}
+.quick{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin-bottom:12px}
+.quick select{width:auto}.check{display:flex;gap:8px;align-items:center;font-weight:400;font-size:16px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.name{font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.now{text-align:right;font-weight:700;font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}
+.now small{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+.now.met{color:var(--ok)}.now.unmet{color:var(--ng)}
+.err{grid-column:1/-1;color:var(--warn);font-size:14px}
+.links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
+.links{align-items:center;margin-top:6px}.links a,.text{padding:4px 0}
+.text{font:inherit;border:0;background:none;color:var(--main);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.btn.small{font-size:14px;padding:5px 14px}.btn:disabled{opacity:.55;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+#notice{margin:0 0 16px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+dialog{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);border-radius:10px;padding:24px;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#0009}
+dialog ol{padding-left:1.4em;margin:12px 0 18px}dialog li{display:list-item;padding:0 0 6px;border:0;background:none}
+.foot{margin-top:28px}dialog .tools{margin-top:14px}
+.empty{padding:32px 16px;background:var(--panel);border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+form{margin:0}
+label,legend{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+.field{margin-bottom:18px}
+input:not([type=radio]):not([type=checkbox]),select{font:inherit;width:100%;padding:9px 11px;border:1px solid var(--sub);border-radius:6px;background:var(--bg);color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:8px 24px}.opts label{font-weight:400;font-size:16px;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+details{margin-bottom:18px}summary{cursor:pointer;color:var(--main);font-size:14px;margin-bottom:8px}
+[hidden]{display:none!important}
+@media(max-width:560px){.quick{grid-template-columns:1fr auto}.quick input{grid-column:1/-1}.quick select{width:100%}.two{grid-template-columns:1fr}li{grid-template-columns:1fr}.now{text-align:left}dialog{padding:18px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><h1>みはりばん</h1><p id="updated" class="sub">読み込み中…</p></div>
+  <div class="tools"><button id="all" class="btn quiet">全部サーチ</button><button id="add" class="btn quiet">見張りを追加</button></div>
+</header>
+<form id="quick" class="quick">
+  <label for="qName" class="vh">忘れたくないこと</label><input type="text" id="qName" maxlength="80" required placeholder="例: 味噌を買う">
+  <label for="qWhen" class="vh">通知の日時</label><select id="qWhen"></select>
+  <button class="btn">追加</button>
+</form>
+<p id="notice" role="status" hidden></p>
+<section id="list" aria-label="リマインド一覧"></section>
+<p class="foot sub"><span id="conn"></span> <button id="connect" class="text"></button></p>
+</main>
+
+<dialog id="editor" aria-labelledby="edTitle"><form id="form">
+  <h2 id="edTitle"></h2>
+  <fieldset><legend>種類</legend><div class="opts">
+    <label><input type="radio" name="type" value="todo"> やること・買うもの</label>
+    <label><input type="radio" name="type" value="price" checked> 値段が下がったら</label>
+    <label><input type="radio" name="type" value="keyword"> 言葉が出たら・消えたら</label>
+  </div></fieldset>
+  <div class="field"><label for="name">名前</label><input type="text" id="name" required maxlength="80" placeholder="例: ワイヤレスイヤホン"></div>
+  <div data-for="todo">
+    <div class="two"><div class="field"><label for="due">知らせる日時(任意)</label><input type="datetime-local" id="due"></div>
+    <div class="field"><label for="repeat">繰り返し</label><select id="repeat"></select></div></div>
+    <div class="field"><label class="check"><input type="checkbox" id="nag"> 済むまで毎日知らせる</label></div>
+  </div>
+  <div class="field" data-for="price keyword"><label for="url">ページのURL</label><input type="url" id="url" required pattern="https?://.+" placeholder="https://"></div>
+  <div class="field" data-for="price"><label for="target">この値段以下で通知(円)</label><input type="number" id="target" min="1" step="any" inputmode="numeric" placeholder="例: 9800"></div>
+  <div class="two" data-for="keyword">
+    <div class="field"><label for="keyword">言葉</label><input type="text" id="keyword" maxlength="100" placeholder="例: 開催中"></div>
+    <div class="field"><label for="when">通知のタイミング</label><select id="when"><option value="appears">ページに出たら</option><option value="disappears">ページから消えたら(例: 売り切れ)</option></select></div>
+  </div>
+  <div class="field" data-for="price keyword"><label for="every">定期サーチ</label><select id="every"></select></div>
+  <details id="more" data-for="price keyword"><summary>うまく読み取れないとき</summary>
+    <label for="selector">CSSセレクタ(任意)</label><input type="text" id="selector" placeholder="例: .product-price">
+    <p class="sub">ページのどこを見るかを指定します。空欄なら自動で探します。</p>
+  </details>
+  <p id="edMsg" class="err" role="alert"></p>
+  <div class="tools"><button id="save" class="btn"></button><button type="button" class="btn quiet" data-close>やめる</button></div>
+  <p id="edNote" class="sub" style="margin-top:10px"></p>
+</form></dialog>
+
+<dialog id="setup" aria-labelledby="suTitle"><form id="tokenForm">
+  <h2 id="suTitle">GitHubと接続する</h2>
+  <p>追加やサーチをこの画面から行うには、最初に一度だけGitHubのトークン(操作用の鍵)が必要です。</p>
+  <ol>
+    <li><a id="tokenLink" target="_blank" rel="noopener">トークンの作成画面を開く</a></li>
+    <li>Repository access で「Only select repositories」を選び、<b id="repoName"></b> だけを指定する</li>
+    <li>Permissions で Actions と Contents が「Read and write」になっているのを確かめて作成する</li>
+    <li>表示された文字列を下に貼り付ける</li>
+  </ol>
+  <div class="field"><label for="token">トークン</label><input type="password" id="token" required autocomplete="off" spellcheck="false"></div>
+  <p class="sub">トークンはこのブラウザにだけ保存され、GitHub以外には送られません。共用のパソコンでは使わないでください。</p>
+  <p id="suMsg" class="err" role="alert"></p>
+  <div class="tools"><button class="btn">接続する</button><button type="button" class="btn quiet" data-close>やめる</button></div>
+</form></dialog>
+<script src="app.js"></script>
+</body>
+</html>
