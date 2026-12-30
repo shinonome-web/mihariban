@@ -1,7 +1,7 @@
 {
  "repo": "shinonome-web/mihariban",
  "branch": "main",
- "updatedAt": "2026-12-30T08:28:58+00:00",
+ "updatedAt": "2026-12-30T08:30:16+00:00",
  "watches": [
   {
    "name": "通知テスト(届いたら削除してOK)",
@@ -22,10 +22,25 @@
   },
   {
    "name": "DEEBOT T50S OMNI",
-   "type": "todo",
+   "type": "price",
+   "url": "https://www.ecovacs.com/jp/shop/deebot-robotic-vacuum-cleaner/bundle-t50s-omni-black-1",
+   "every": 1440,
+   "target": 40000,
    "id": "todo-1798619324194",
    "state": {
-    "key": "[\"todo\", null, false]"
+    "key": "[\"price\", \"https://www.ecovacs.com/jp/shop/deebot-robotic-vacuum-cleaner/bundle-t50s-omni-black-1\", 40000, null, null, null]",
+    "checkedAt": "2026-12-30T08:30:16+00:00",
+    "history": [
+     {
+      "t": "2026-12-30T08:30:16+00:00",
+      "p": 57800
+     }
+    ],
+    "lowest": 57800,
+    "price": 57800,
+    "okAt": "2026-12-30T08:30:16+00:00",
+    "met": false,
+    "notified": false
    }
   }
  ]
